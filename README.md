@@ -105,15 +105,37 @@ not included due to lack of corresponding trade activity.
 - Win rate stable across regimes (79-89%), suggesting PnL gaps driven by trade *quality/sizing*, not hit rate
 
 ### Generated Figures (outputs/figures/)
-- `b1_avg_pnl_by_sentiment.png` — Average daily PnL by sentiment class
-- `b1_winrate_by_sentiment.png` — Win rate by sentiment (fairly stable across regimes)
-- `b1_drawdown_by_sentiment.png` — Drawdown proxy by sentiment
-- `b2_trades_per_day.png` — Trade frequency drops in Fear regimes (~65 vs ~95 trades/day)
-- `b2_avg_trade_size.png` — Average trade size shrinks in Fear
-- `b2_long_short_bias.png` — Long/short positioning bias by sentiment
-- `b3_segment_pnl_by_sentiment.png` — High-size traders dominate Fear-day edge
-- `b3_segment_pnl_comparison.png` — Segment performance comparison
-- `bonus_feature_importance.png` — Random Forest feature importance (sentiment is #1 predictor)
+
+#### Part B1: Performance by Sentiment
+**Average Daily PnL by Sentiment Class** — Fear days 3–5× more profitable than Greed
+![Average Daily PnL by Sentiment](outputs/figures/b1_avg_pnl_by_sentiment.png)
+
+**Win Rate by Sentiment** — Stable across regimes (79–89%), not the driver of PnL gaps
+![Win Rate by Sentiment](outputs/figures/b1_winrate_by_sentiment.png)
+
+**Drawdown Proxy by Sentiment** — Larger drawdowns in Greed/Extreme Greed regimes
+![Drawdown by Sentiment](outputs/figures/b1_drawdown_by_sentiment.png)
+
+#### Part B2: Behavior Changes by Sentiment
+**Trade Frequency (Trades/Day)** — Market-wide pullback during Fear (~65 vs ~95 trades/day)
+![Trades per Day](outputs/figures/b2_trades_per_day.png)
+
+**Average Trade Size (USD)** — Traders size down in Fear regimes
+![Average Trade Size](outputs/figures/b2_avg_trade_size.png)
+
+**Long vs Short Bias** — Long positioning bias increases in Greed
+![Long/Short Bias](outputs/figures/b2_long_short_bias.png)
+
+#### Part B3: Segment × Sentiment Interaction
+**High vs Low Trade-Size Segment by Sentiment** — High-size traders dominate Fear-day edge
+![Segment PnL by Sentiment](outputs/figures/b3_segment_pnl_by_sentiment.png)
+
+**Segment Performance Comparison** — Segment profitability across regimes
+![Segment PnL Comparison](outputs/figures/b3_segment_pnl_comparison.png)
+
+#### Bonus: Predictive Model Feature Importance
+**Random Forest: Sentiment is #1 predictor** — 83% test accuracy predicting next-day profitability
+![Feature Importance](outputs/figures/bonus_feature_importance.png)
 
 ### Generated Tables (outputs/tables/)
 - `daily_account_metrics.csv` — Per-account daily PnL, win rate, trade counts, sentiment alignment
