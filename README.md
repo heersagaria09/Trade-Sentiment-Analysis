@@ -97,6 +97,47 @@ not included due to lack of corresponding trade activity.
   profitability from same-day sentiment + trading-activity features, with a
   time-ordered (no-shuffle) train/test split and a feature-importance chart.
 
+## Key Outputs & Findings
+
+### Performance by Sentiment Regime
+- **Fear days are most profitable**: ~$52.8k avg daily PnL on Extreme Fear vs ~$11.1k on Greed
+- **Welch's t-test**: t=2.27, p=0.025 (statistically significant at 5% level)
+- Win rate stable across regimes (79-89%), suggesting PnL gaps driven by trade *quality/sizing*, not hit rate
+
+### Generated Figures (outputs/figures/)
+- `b1_avg_pnl_by_sentiment.png` — Average daily PnL by sentiment class
+- `b1_winrate_by_sentiment.png` — Win rate by sentiment (fairly stable across regimes)
+- `b1_drawdown_by_sentiment.png` — Drawdown proxy by sentiment
+- `b2_trades_per_day.png` — Trade frequency drops in Fear regimes (~65 vs ~95 trades/day)
+- `b2_avg_trade_size.png` — Average trade size shrinks in Fear
+- `b2_long_short_bias.png` — Long/short positioning bias by sentiment
+- `b3_segment_pnl_by_sentiment.png` — High-size traders dominate Fear-day edge
+- `b3_segment_pnl_comparison.png` — Segment performance comparison
+- `bonus_feature_importance.png` — Random Forest feature importance (sentiment is #1 predictor)
+
+### Generated Tables (outputs/tables/)
+- `daily_account_metrics.csv` — Per-account daily PnL, win rate, trade counts, sentiment alignment
+- `daily_market_metrics.csv` — Market-wide daily metrics (total PnL, win rate, drawdown, volume)
+- `performance_by_sentiment_bucket.csv` — Aggregated stats (Fear/Neutral/Greed)
+- `performance_by_sentiment_class.csv` — Aggregated stats (5-class: Extreme Fear → Extreme Greed)
+- `behavior_by_sentiment.csv` — Trade frequency, size, long/short ratio by sentiment
+- `account_segments.csv` — 32 accounts segmented by size, frequency, consistency
+- `segment_summary_by_size.csv`, `segment_summary_by_frequency.csv` — Segment-level aggregates
+- `segment_pnl_by_sentiment.csv` — Segment × sentiment interaction analysis
+- `bonus_model_report.csv` — Random Forest cross-validation scores (83% test accuracy)
+- `ttest_fear_vs_greed_pnl.csv` — Statistical test output (Fear vs Greed)
+
+### Key Insights
+1. **Fear-day edge is concentrated in high-trade-size segment** (~$9.5k/day on Fear vs ~$3.3–4.8k on Greed/Neutral)
+2. **Trade frequency, not size, drives total PnL for frequent traders** — they out-earned infrequent traders despite comparable win rates
+3. **Market-wide pullback during highest-opportunity regime** — traders reduce activity exactly when Fear days offer largest payoff (behavioral mismatch)
+
+### Strategy Recommendations
+See `WRITEUP.md` for actionable trading rules, including:
+- Lean into Fear days with larger positions (for high-size segment)
+- Maintain trade frequency through Fear regimes (for frequent traders)
+- Adjust sizing/frequency by segment, not blanket exposure
+
 ## Data notes
 
 - `fear_greed_index.csv`: 2,644 daily rows (2018-02-01 → 2025-05-02), no
