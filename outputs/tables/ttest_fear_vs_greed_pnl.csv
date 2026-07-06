@@ -1,0 +1,2 @@
+group_a,group_b,mean_a,mean_b,n_a,n_b,t_stat,p_value,significant_at_0.05
+Fear,Greed,39012.05419173334,15847.884637211728,105,307,2.2727105756239494,0.02457607363780567,True
